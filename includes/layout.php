@@ -92,9 +92,9 @@ function render_header(string $title, string $active, array $options = []): void
         <?php endforeach; ?>
       </nav>
       <div class="ml-auto flex items-center gap-2">
-        <label class="hidden md:flex items-center gap-1 text-xs text-emerald-100">
-          <span>利用者</span>
-          <select id="userSwitcher" class="text-slate-800 text-sm rounded-md px-2 py-1">
+        <label class="flex items-center gap-1 text-xs text-emerald-100">
+          <span class="hidden md:inline">利用者</span>
+          <select id="userSwitcher" aria-label="利用者" class="text-slate-800 text-sm rounded-md px-2 py-1 max-w-[9rem] md:max-w-none">
             <?php foreach ($users as $u): ?>
               <option value="<?= (int) $u['id'] ?>" <?= $user && (int) $user['id'] === (int) $u['id'] ? 'selected' : '' ?>>
                 <?= h($u['name']) ?>（<?= h(ROLE_LABELS[$u['role']]) ?>）
