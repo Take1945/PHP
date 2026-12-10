@@ -13,7 +13,7 @@ services:
       MYSQL_PASSWORD: kemoguard
       TZ: Asia/Tokyo
     ports:
-      - "3307:3306"
+      - "127.0.0.1:3307:3306"
     volumes:
       - ./database/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
       - db_data:/var/lib/mysql
