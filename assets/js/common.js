@@ -162,7 +162,9 @@
     data: null,
     async refresh() {
       try {
-        this.data = await api('api/alerts.php');
+        const data = await api('api/alerts.php');
+        if (this.data && JSON.stringify(data) === JSON.stringify(this.data)) return this.data;
+        this.data = data;
         this.render();
         document.dispatchEvent(new CustomEvent('kg:alerts-updated', { detail: this.data }));
       } catch (e) {
