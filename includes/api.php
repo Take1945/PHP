@@ -52,8 +52,8 @@ function allow_methods(string ...$methods): void
  */
 function json_body(): array
 {
-    $contentType = $_SERVER['CONTENT_TYPE'] ?? '';
-    if (stripos($contentType, 'application/json') === false) {
+    $mediaType = strtolower(trim(explode(';', $_SERVER['CONTENT_TYPE'] ?? '')[0]));
+    if ($mediaType !== 'application/json') {
         throw new ApiException('Content-Type は application/json を指定してください。', 415);
     }
     $data = json_decode(file_get_contents('php://input') ?: '', true);
