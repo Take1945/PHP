@@ -1,0 +1,45 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: kemoguard-db
+    command: >
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+      --default-time-zone=+09:00
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: kemoguard
+      MYSQL_USER: kemoguard
+      MYSQL_PASSWORD: kemoguard
+      TZ: Asia/Tokyo
+    ports:
+      - "127.0.0.1:3307:3306"
+    volumes:
+      - ./database/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-prootpass"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  app:
+    build: ./docker/php
+    container_name: kemoguard-app
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: kemoguard
+      DB_USER: kemoguard
+      DB_PASS: kemoguard
+      TZ: Asia/Tokyo
+    ports:
+      - "8080:80"
+    volumes:
+      - ./:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db_data:
