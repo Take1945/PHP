@@ -442,6 +442,7 @@
     setupUserSwitcher();
     PostModal.init();
     Alerts.refresh();
+    setInterval(() => { if (!document.hidden) Alerts.refresh().catch(() => {}); }, 30000);
     const flash = sessionStorage.getItem('kg_flash');
     if (flash) { sessionStorage.removeItem('kg_flash'); toast(flash); }
   });
