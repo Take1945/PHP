@@ -189,6 +189,7 @@
       if (item) focusSighting(Number(item.dataset.id));
     });
     document.getElementById('sightingList').addEventListener('keydown', (e) => {
+      if (e.target.closest('[data-detail-link]')) return;
       const item = e.target.closest('.sighting-item');
       if (item && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); focusSighting(Number(item.dataset.id)); }
     });
